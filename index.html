@@ -9,7 +9,7 @@
 <title>FIDEXIS | Distribuição e Suprimentos</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=email-2">
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -19,7 +19,7 @@
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-menu"><span class="menu-lines" aria-hidden="true"></span><span class="visually-hidden">Abrir menu</span></button>
     <nav class="nav" id="nav-menu" aria-label="Menu principal">
       <a href="#empresa">A empresa</a><a href="#segmentos">Segmentos</a><a href="#atuacao">Atuação</a><a href="#contato">Contato</a>
-      <a class="button nav-cta" href="mailto:licitacoes@fidexis.com.br">Fale conosco</a>
+      <a class="button nav-cta" data-email-open aria-haspopup="dialog" aria-controls="email-panel" aria-expanded="false" href="mailto:licitacoes@fidexis.com.br">Fale conosco</a>
     </nav>
   </div>
 </header>
@@ -88,11 +88,11 @@
      <p class="eyebrow on-dark"><span></span> Contato</p>
      <h2>Vamos conversar sobre sua demanda.</h2>
      <p>Entre em contato para informações comerciais, cotações institucionais e assuntos relacionados a licitações.</p>
-     <a class="button button-light" href="mailto:licitacoes@fidexis.com.br?subject=Contato%20comercial%20-%20FIDEXIS">Enviar e-mail</a>
+     <a class="button button-light" data-email-open aria-haspopup="dialog" aria-controls="email-panel" aria-expanded="false" href="mailto:licitacoes@fidexis.com.br?subject=Contato%20comercial%20-%20FIDEXIS">Enviar e-mail</a>
    </div>
    <div class="contact-details">
      <p class="small-label">E-mail comercial</p>
-     <a class="contact-link" href="mailto:licitacoes@fidexis.com.br">licitacoes@fidexis.com.br</a>
+     <a class="contact-link" data-email-open aria-haspopup="dialog" aria-controls="email-panel" aria-expanded="false" href="mailto:licitacoes@fidexis.com.br">licitacoes@fidexis.com.br</a>
      <button type="button" class="copy" data-copy="licitacoes@fidexis.com.br">Copiar e-mail</button><span class="copy-status" aria-live="polite"></span>
      <div class="contact-divider"></div>
      <p class="small-label">Telefone</p><a class="contact-link" href="tel:+5561998970511">(61) 99897-0511</a>
@@ -111,7 +111,23 @@
  <div class="shell footer-bottom"><span>© FIDEXIS · 2026</span><span>Versão para avaliação. Dados cadastrais em definição.</span></div>
 </footer>
 <nav class="floating-contact" aria-label="Canais rápidos de atendimento">
- <a class="floating-contact-link floating-email" href="mailto:licitacoes@fidexis.com.br?subject=Contato%20comercial%20-%20FIDEXIS" aria-label="Enviar e-mail para a FIDEXIS">
+ <section class="email-panel" id="email-panel" role="dialog" aria-labelledby="email-panel-title" hidden>
+   <div class="email-panel-heading">
+     <h2 id="email-panel-title">Enviar e-mail</h2>
+     <button type="button" class="email-panel-close" data-email-close aria-label="Fechar opções de e-mail">×</button>
+   </div>
+   <label class="email-address-label" for="email-address">E-mail comercial</label>
+   <input id="email-address" class="email-address" type="text" value="licitacoes@fidexis.com.br" readonly spellcheck="false" aria-label="Endereço de e-mail comercial">
+   <div class="email-options">
+     <a class="email-option" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=licitacoes%40fidexis.com.br&amp;su=Contato%20comercial%20-%20FIDEXIS" target="_blank" rel="noopener noreferrer">Abrir no Gmail <span aria-hidden="true">↗</span></a>
+     <a class="email-option" href="https://outlook.live.com/mail/0/deeplink/compose?to=licitacoes%40fidexis.com.br&amp;subject=Contato%20comercial%20-%20FIDEXIS" target="_blank" rel="noopener noreferrer">Abrir no Outlook.com <span aria-hidden="true">↗</span></a>
+     <a class="email-option" href="https://outlook.office.com/mail/deeplink/compose?to=licitacoes%40fidexis.com.br&amp;subject=Contato%20comercial%20-%20FIDEXIS" target="_blank" rel="noopener noreferrer">Outlook corporativo <span aria-hidden="true">↗</span></a>
+     <a class="email-option" href="mailto:licitacoes@fidexis.com.br?subject=Contato%20comercial%20-%20FIDEXIS">Aplicativo de e-mail <span aria-hidden="true">↗</span></a>
+     <button type="button" class="email-option email-copy" data-copy="licitacoes@fidexis.com.br">Copiar endereço <span aria-hidden="true">⧉</span></button>
+   </div>
+   <p class="email-panel-status" aria-live="polite"></p>
+ </section>
+ <a class="floating-contact-link floating-email" data-email-open aria-haspopup="dialog" aria-controls="email-panel" aria-expanded="false" href="mailto:licitacoes@fidexis.com.br?subject=Contato%20comercial%20-%20FIDEXIS" aria-label="Escolher como enviar e-mail para a FIDEXIS">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
    <span class="floating-contact-label" aria-hidden="true">E-mail</span>
  </a>
@@ -120,6 +136,6 @@
    <span class="floating-contact-label" aria-hidden="true">WhatsApp</span>
  </a>
 </nav>
-<script src="main.js" defer></script>
+<script src="main.js?v=email-2" defer></script>
 </body>
 </html>

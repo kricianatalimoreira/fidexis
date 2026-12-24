@@ -26,3 +26,23 @@
 .floating-contact-label{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);color:#fff;background:var(--black);padding:7px 11px;white-space:nowrap;border-radius:4px;box-shadow:0 3px 12px #14141424;font-size:.875rem;font-weight:700;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}
 .floating-contact-link:hover .floating-contact-label,.floating-contact-link:focus-visible .floating-contact-label{opacity:1;visibility:visible}
 @media(max-width:760px){.floating-contact{flex-direction:row;gap:8px;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.floating-contact-link{width:50px;height:50px}.floating-contact-link svg{width:25px;height:25px}.floating-contact-label{right:0;top:auto;bottom:calc(100% + 8px);transform:none}.footer-bottom{padding-bottom:82px}}
+
+/* Accessible, self-contained webmail chooser */
+.email-panel[hidden]{display:none!important}
+.email-panel{position:absolute;right:0;bottom:calc(100% + 12px);width:min(322px,calc(100vw - 28px));max-height:calc(100vh - 178px);max-height:calc(100dvh - 178px);overflow:auto;background:#fff;color:var(--black);border:1px solid var(--rule);border-radius:8px;box-shadow:0 10px 32px #14141430;padding:18px;text-align:left}
+.email-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.email-panel-heading h2{font-size:1.15rem;line-height:1.3;font-weight:700;letter-spacing:-.025em}
+.email-panel-close{border:0;background:transparent;color:var(--black);font-size:1.7rem;line-height:1;width:34px;height:34px;border-radius:4px;cursor:pointer}
+.email-panel-close:hover{background:var(--ivory)}
+.email-address-label{display:block;font-size:.75rem;font-weight:700;color:var(--wine);margin-bottom:4px}
+.email-address{display:block;width:100%;border:1px solid var(--rule);border-radius:4px;background:var(--ivory);font:inherit;font-size:.87rem;color:var(--black);padding:9px 10px;margin-bottom:12px}
+.email-options{display:grid;gap:6px}
+.email-option{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:10px 11px;background:#fff;border:1px solid var(--rule);border-radius:4px;font-size:.875rem;font-weight:600;line-height:1.35;color:var(--black);cursor:pointer}
+.email-option:first-child{background:var(--wine);color:#fff;border-color:var(--wine)}
+.email-option:hover{background:var(--ivory);border-color:var(--wine);color:var(--wine)}
+.email-option:first-child:hover{background:#50202e;color:#fff}
+.email-option span{font-size:1rem;line-height:1}
+.email-panel-status{font-size:.77rem;color:var(--wine);margin-top:8px;font-weight:600;min-height:0}
+.email-panel-status:empty{display:none}
+.floating-email[aria-expanded="true"] .floating-contact-label{visibility:hidden;opacity:0}
+@media(max-width:760px){.email-panel{max-height:calc(100vh - 95px);max-height:calc(100dvh - 95px);padding:15px;}}
